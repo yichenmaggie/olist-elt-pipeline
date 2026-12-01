@@ -1,0 +1,76 @@
+version: 2
+
+models:
+
+  - name: dim_date
+    description: Date dimension, one row per calendar day (2016-01-01 to 2018-12-31).
+    columns:
+      - name: date_day
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: Customer dimension, one row per customer_unique_id (the real person). Address from most recent order (SCD1).
+    columns:
+      - name: customer_unique_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_order_items
+    description: Order items fact, one row per item in an order.
+    data_tests:
+      # Composite primary key guards the grain against join fan-out
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [order_id, order_item_id]
+    columns:
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_unique_id
+      - name: purchase_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: price
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+
+  - name: fct_order_payments
+    description: Order payments fact, one row per payment. Separate from items because the grain differs.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [order_id, payment_sequential]
+    columns:
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_unique_id
+      - name: purchase_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: payment_value
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
