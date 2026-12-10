@@ -1,4 +1,4 @@
-# Copy to ~/.dbt/profiles.yml. Credentials are read from environment variables.
+# Single source of truth for dbt profiles. Local: ~/.dbt/profiles.yml is a symlink to this file. Container: DBT_PROFILES_DIR points to this folder.
 olist_elt:
  target: dev
  outputs:

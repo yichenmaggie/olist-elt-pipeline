@@ -3,7 +3,6 @@ data/
 
 # Secrets and local config
 .env
-profiles.yml
 
 # dbt artifacts
 dbt/target/
@@ -22,3 +21,7 @@ __pycache__/
 # OS
 .DS_Store
 logs/
+
+# Editor and dbt local files
+.vscode/
+.user.yml

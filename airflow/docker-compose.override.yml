@@ -1,0 +1,5 @@
+# Mount the repo's dbt project into the scheduler, where tasks run.
+services:
+  scheduler:
+    volumes:
+      - ../dbt:/usr/local/airflow/dbt
