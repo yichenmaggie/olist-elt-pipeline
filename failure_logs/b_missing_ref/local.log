@@ -1,0 +1,5 @@
+[0m18:05:56  Running with dbt=1.12.6
+[0m18:05:56  Registered adapter: snowflake=1.12.4
+[0m18:05:56  [[31mERROR[0m]: Encountered an error:
+Compilation Error
+  Model 'model.olist_elt.fct_order_items' (models/marts/fct_order_items.sql) depends on a node named 'stg_olist__order' which was not found

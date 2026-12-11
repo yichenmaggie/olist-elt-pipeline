@@ -1,0 +1,101 @@
+[0m18:34:40  Running with dbt=1.12.6
+[0m18:34:41  Registered adapter: snowflake=1.12.4
+[0m18:34:41  Unable to do partial parsing because profile has changed
+[0m18:34:42  Found 9 models, 34 data tests, 4 sources, 680 macros
+[0m18:34:42  
+[0m18:34:42  Concurrency: 4 threads (target='dev')
+[0m18:34:42  
+[0m18:34:46  1 of 43 START sql table model MARTS.dim_date ................................... [RUN]
+[0m18:34:46  2 of 43 START sql view model STAGING.stg_olist__customers ...................... [RUN]
+[0m18:34:46  3 of 43 START sql view model STAGING.stg_olist__order_items .................... [RUN]
+[0m18:34:46  4 of 43 START sql view model STAGING.stg_olist__order_payments ................. [RUN]
+[0m18:34:47  2 of 43 ERROR creating sql view model STAGING.stg_olist__customers ............. [[31mERROR[0m in 0.66s]
+[0m18:34:47  5 of 43 START sql view model STAGING.stg_olist__orders ......................... [RUN]
+[0m18:34:47  4 of 43 ERROR creating sql view model STAGING.stg_olist__order_payments ........ [[31mERROR[0m in 1.14s]
+[0m18:34:47  6 of 43 SKIP test not_null_stg_olist__customers_customer_id .................... [[33mSKIP[0m]
+[0m18:34:47  7 of 43 SKIP test not_null_stg_olist__customers_customer_unique_id ............. [[33mSKIP[0m]
+[0m18:34:47  8 of 43 SKIP test unique_stg_olist__customers_customer_id ...................... [[33mSKIP[0m]
+[0m18:34:47  9 of 43 SKIP test accepted_values_stg_olist__order_payments_payment_type__credit_card__boleto__voucher__debit_card  [[33mSKIP[0m]
+[0m18:34:47  10 of 43 SKIP test dbt_utils_unique_combination_of_columns_stg_olist__order_payments_order_id__payment_sequential  [[33mSKIP[0m]
+[0m18:34:47  11 of 43 SKIP test not_null_stg_olist__order_payments_order_id ................. [[33mSKIP[0m]
+[0m18:34:47  5 of 43 ERROR creating sql view model STAGING.stg_olist__orders ................ [[31mERROR[0m in 0.66s]
+[0m18:34:47  13 of 43 SKIP test not_null_stg_olist__orders_customer_id ...................... [[33mSKIP[0m]
+[0m18:34:47  14 of 43 SKIP test not_null_stg_olist__orders_order_id ......................... [[33mSKIP[0m]
+[0m18:34:47  15 of 43 SKIP test relationships_stg_olist__order_payments_order_id__order_id__ref_stg_olist__orders_  [[33mSKIP[0m]
+[0m18:34:47  12 of 43 SKIP test accepted_values_stg_olist__orders_status__delivered__shipped__canceled__unavailable__invoiced__processing__created__approved  [[33mSKIP[0m]
+[0m18:34:47  16 of 43 SKIP test relationships_stg_olist__orders_customer_id__customer_id__ref_stg_olist__customers_  [[33mSKIP[0m]
+[0m18:34:47  17 of 43 SKIP test unique_stg_olist__orders_order_id ........................... [[33mSKIP[0m]
+[0m18:34:47  18 of 43 SKIP relation MARTS.dim_customers ..................................... [[33mSKIP[0m]
+[0m18:34:47  19 of 43 SKIP relation MARTS.fct_order_payments ................................ [[33mSKIP[0m]
+[0m18:34:47  20 of 43 SKIP test not_null_dim_customers_customer_unique_id ................... [[33mSKIP[0m]
+[0m18:34:47  21 of 43 SKIP test unique_dim_customers_customer_unique_id ..................... [[33mSKIP[0m]
+[0m18:34:47  22 of 43 SKIP test dbt_utils_accepted_range_fct_order_payments_payment_value__0  [[33mSKIP[0m]
+[0m18:34:47  24 of 43 SKIP test not_null_fct_order_payments_customer_unique_id .............. [[33mSKIP[0m]
+[0m18:34:47  23 of 43 SKIP test dbt_utils_unique_combination_of_columns_fct_order_payments_order_id__payment_sequential  [[33mSKIP[0m]
+[0m18:34:48  26 of 43 SKIP test relationships_fct_order_payments_customer_unique_id__customer_unique_id__ref_dim_customers_  [[33mSKIP[0m]
+[0m18:34:48  25 of 43 SKIP test not_null_fct_order_payments_purchase_date ................... [[33mSKIP[0m]
+[0m18:34:48  3 of 43 ERROR creating sql view model STAGING.stg_olist__order_items ........... [[31mERROR[0m in 1.98s]
+[0m18:34:48  27 of 43 SKIP test dbt_utils_unique_combination_of_columns_stg_olist__order_items_order_id__order_item_id  [[33mSKIP[0m]
+[0m18:34:48  28 of 43 SKIP test not_null_stg_olist__order_items_order_id .................... [[33mSKIP[0m]
+[0m18:34:48  29 of 43 SKIP test not_null_stg_olist__order_items_order_item_id ............... [[33mSKIP[0m]
+[0m18:34:48  30 of 43 SKIP test relationships_stg_olist__order_items_order_id__order_id__ref_stg_olist__orders_  [[33mSKIP[0m]
+[0m18:34:48  31 of 43 SKIP relation MARTS.fct_order_items ................................... [[33mSKIP[0m]
+[0m18:34:48  32 of 43 SKIP test dbt_utils_accepted_range_fct_order_items_price__0 ........... [[33mSKIP[0m]
+[0m18:34:48  33 of 43 SKIP test dbt_utils_unique_combination_of_columns_fct_order_items_order_id__order_item_id  [[33mSKIP[0m]
+[0m18:34:48  34 of 43 SKIP test not_null_fct_order_items_customer_unique_id ................. [[33mSKIP[0m]
+[0m18:34:48  35 of 43 SKIP test not_null_fct_order_items_purchase_date ...................... [[33mSKIP[0m]
+[0m18:34:48  36 of 43 SKIP test relationships_fct_order_items_customer_unique_id__customer_unique_id__ref_dim_customers_  [[33mSKIP[0m]
+[0m18:34:48  37 of 43 SKIP relation STAGING.int_order_reconciliation ........................ [[33mSKIP[0m]
+[0m18:34:48  38 of 43 SKIP test assert_order_reconciliation_rate ............................ [[33mSKIP[0m]
+[0m18:34:48  39 of 43 SKIP test assert_order_reconciliation_rows ............................ [[33mSKIP[0m]
+[0m18:34:49  1 of 43 ERROR creating sql table model MARTS.dim_date .......................... [[31mERROR[0m in 2.86s]
+[0m18:34:49  40 of 43 SKIP test not_null_dim_date_date_day .................................. [[33mSKIP[0m]
+[0m18:34:49  41 of 43 SKIP test unique_dim_date_date_day .................................... [[33mSKIP[0m]
+[0m18:34:49  42 of 43 SKIP test relationships_fct_order_items_purchase_date__date_day__ref_dim_date_  [[33mSKIP[0m]
+[0m18:34:49  43 of 43 SKIP test relationships_fct_order_payments_purchase_date__date_day__ref_dim_date_  [[33mSKIP[0m]
+[0m18:34:50  
+[0m18:34:50  Finished running 4 table models, 34 data tests, 5 view models in 0 hours 0 minutes and 8.77 seconds (8.77s).
+[0m18:34:51  
+[0m18:34:51  [31mCompleted with 5 errors, 0 partial successes, and 0 warnings:[0m
+[0m18:34:51  
+[0m18:34:51  [[31mERROR[0m]: in model stg_olist__customers (models/staging/stg_olist__customers.sql)
+[0m18:34:51    Database Error in model stg_olist__customers (models/staging/stg_olist__customers.sql)
+  003001 (42501): SQL access control error:
+  Insufficient privileges to operate on schema 'STAGING'. Your primary role PUBLIC must have CREATE VIEW granted on SCHEMA OLIST.STAGING.
+  compiled code at target/run/olist_elt/models/staging/stg_olist__customers.sql
+[0m18:34:51  
+[0m18:34:51    compiled code at target/compiled/olist_elt/models/staging/stg_olist__customers.sql
+[0m18:34:51  
+[0m18:34:51  [[31mERROR[0m]: in model stg_olist__order_payments (models/staging/stg_olist__order_payments.sql)
+[0m18:34:51    Database Error in model stg_olist__order_payments (models/staging/stg_olist__order_payments.sql)
+  003001 (42501): SQL access control error:
+  Insufficient privileges to operate on schema 'STAGING'. Your primary role PUBLIC must have CREATE VIEW granted on SCHEMA OLIST.STAGING.
+  compiled code at target/run/olist_elt/models/staging/stg_olist__order_payments.sql
+[0m18:34:51  
+[0m18:34:51    compiled code at target/compiled/olist_elt/models/staging/stg_olist__order_payments.sql
+[0m18:34:51  
+[0m18:34:51  [[31mERROR[0m]: in model stg_olist__orders (models/staging/stg_olist__orders.sql)
+[0m18:34:51    Database Error in model stg_olist__orders (models/staging/stg_olist__orders.sql)
+  003001 (42501): SQL access control error:
+  Insufficient privileges to operate on schema 'STAGING'. Your primary role PUBLIC must have CREATE VIEW granted on SCHEMA OLIST.STAGING.
+  compiled code at target/run/olist_elt/models/staging/stg_olist__orders.sql
+[0m18:34:51  
+[0m18:34:51    compiled code at target/compiled/olist_elt/models/staging/stg_olist__orders.sql
+[0m18:34:51  
+[0m18:34:51  [[31mERROR[0m]: in model stg_olist__order_items (models/staging/stg_olist__order_items.sql)
+[0m18:34:51    Database Error in model stg_olist__order_items (models/staging/stg_olist__order_items.sql)
+  003001 (42501): SQL access control error:
+  Insufficient privileges to operate on schema 'STAGING'. Your primary role PUBLIC must have CREATE VIEW granted on SCHEMA OLIST.STAGING.
+  compiled code at target/run/olist_elt/models/staging/stg_olist__order_items.sql
+[0m18:34:51  
+[0m18:34:51    compiled code at target/compiled/olist_elt/models/staging/stg_olist__order_items.sql
+[0m18:34:51  
+[0m18:34:51  [[31mERROR[0m]: in model dim_date (models/marts/dim_date.sql)
+[0m18:34:51    Database Error in model dim_date (models/marts/dim_date.sql)
+  003001 (42501): SQL access control error:
+  Insufficient privileges to operate on schema 'MARTS'. Your primary role PUBLIC must have CREATE TABLE granted on SCHEMA OLIST.MARTS.
+  compiled code at target/run/olist_elt/models/marts/dim_date.sql
+[0m18:34:51  
+[0m18:34:51    compiled code at target/compiled/olist_elt/models/marts/dim_date.sql
+[0m18:34:51  
+[0m18:34:51  Done. PASS=0 WARN=0 ERROR=5 SKIP=38 NO-OP=0 REUSED=0 TOTAL=43

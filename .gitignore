@@ -25,3 +25,6 @@ logs/
 # Editor and dbt local files
 .vscode/
 .user.yml
+
+# Raw failure logs may contain account info; only masked copies are committed
+failure_logs/raw/

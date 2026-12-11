@@ -1,0 +1,13 @@
+[0m18:34:36  Running with dbt=1.12.6
+[0m18:34:36  Registered adapter: snowflake=1.12.4
+[0m18:34:37  Found 9 models, 34 data tests, 4 sources, 680 macros
+[0m18:34:37  
+[0m18:34:37  Concurrency: 4 threads (target='dev')
+[0m18:34:37  
+[0m18:34:38  
+[0m18:34:38  Finished running  in 0 hours 0 minutes and 1.29 seconds (1.29s).
+[0m18:34:38  [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  Database error while listing schemas in database "OLIST"
+  Database Error
+    390100 (28000): Failed to connect to DB: <ACCOUNT>.snowflakecomputing.com:443. Incorrect username or password was specified. [372e59de-34ea-4432-88c0-eeeb9b66c784]

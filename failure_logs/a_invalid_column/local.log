@@ -1,0 +1,104 @@
+[0m11:26:20  Running with dbt=1.12.6
+[0m11:26:20  Registered adapter: snowflake=1.12.4
+[0m11:26:21  Unable to do partial parsing because env vars used in dbt_project.yml have changed
+[0m11:26:21  Unable to do partial parsing because a project config has changed
+[0m11:26:22  Found 9 models, 34 data tests, 4 sources, 680 macros
+[0m11:26:22  
+[0m11:26:22  Concurrency: 4 threads (target='dev')
+[0m11:26:22  
+[0m11:26:25  1 of 43 START sql table model MARTS.dim_date ................................... [RUN]
+[0m11:26:25  2 of 43 START sql view model STAGING.stg_olist__customers ...................... [RUN]
+[0m11:26:25  3 of 43 START sql view model STAGING.stg_olist__order_items .................... [RUN]
+[0m11:26:25  4 of 43 START sql view model STAGING.stg_olist__order_payments ................. [RUN]
+[0m11:26:26  2 of 43 OK created sql view model STAGING.stg_olist__customers ................. [[32mSUCCESS 1[0m in 1.69s]
+[0m11:26:26  5 of 43 START sql view model STAGING.stg_olist__orders ......................... [RUN]
+[0m11:26:26  3 of 43 OK created sql view model STAGING.stg_olist__order_items ............... [[32mSUCCESS 1[0m in 1.75s]
+[0m11:26:26  6 of 43 START test not_null_stg_olist__customers_customer_id ................... [RUN]
+[0m11:26:26  4 of 43 OK created sql view model STAGING.stg_olist__order_payments ............ [[32mSUCCESS 1[0m in 1.90s]
+[0m11:26:26  7 of 43 START test not_null_stg_olist__customers_customer_unique_id ............ [RUN]
+[0m11:26:27  1 of 43 OK created sql table model MARTS.dim_date .............................. [[32mSUCCESS 1096[0m in 2.09s]
+[0m11:26:27  8 of 43 START test unique_stg_olist__customers_customer_id ..................... [RUN]
+[0m11:26:27  5 of 43 OK created sql view model STAGING.stg_olist__orders .................... [[32mSUCCESS 1[0m in 0.52s]
+[0m11:26:27  9 of 43 START test dbt_utils_unique_combination_of_columns_stg_olist__order_items_order_id__order_item_id  [RUN]
+[0m11:26:27  7 of 43 PASS not_null_stg_olist__customers_customer_unique_id .................. [[32mPASS[0m in 0.37s]
+[0m11:26:27  10 of 43 START test not_null_stg_olist__order_items_order_id ................... [RUN]
+[0m11:26:27  6 of 43 PASS not_null_stg_olist__customers_customer_id ......................... [[32mPASS[0m in 0.63s]
+[0m11:26:27  11 of 43 START test not_null_stg_olist__order_items_order_item_id .............. [RUN]
+[0m11:26:27  8 of 43 PASS unique_stg_olist__customers_customer_id ........................... [[32mPASS[0m in 0.71s]
+[0m11:26:27  12 of 43 START test accepted_values_stg_olist__order_payments_payment_type__credit_card__boleto__voucher__debit_card  [RUN]
+[0m11:26:28  11 of 43 PASS not_null_stg_olist__order_items_order_item_id .................... [[32mPASS[0m in 0.67s]
+[0m11:26:28  13 of 43 START test dbt_utils_unique_combination_of_columns_stg_olist__order_payments_order_id__payment_sequential  [RUN]
+[0m11:26:28  9 of 43 PASS dbt_utils_unique_combination_of_columns_stg_olist__order_items_order_id__order_item_id  [[32mPASS[0m in 0.86s]
+[0m11:26:28  14 of 43 START test not_null_stg_olist__order_payments_order_id ................ [RUN]
+[0m11:26:28  10 of 43 PASS not_null_stg_olist__order_items_order_id ......................... [[32mPASS[0m in 0.85s]
+[0m11:26:28  15 of 43 START test not_null_dim_date_date_day ................................. [RUN]
+[0m11:26:28  15 of 43 PASS not_null_dim_date_date_day ....................................... [[32mPASS[0m in 0.38s]
+[0m11:26:28  16 of 43 START test unique_dim_date_date_day ................................... [RUN]
+[0m11:26:28  14 of 43 PASS not_null_stg_olist__order_payments_order_id ...................... [[32mPASS[0m in 0.44s]
+[0m11:26:28  17 of 43 START test accepted_values_stg_olist__orders_status__delivered__shipped__canceled__unavailable__invoiced__processing__created__approved  [RUN]
+[0m11:26:28  12 of 43 WARN 1 accepted_values_stg_olist__order_payments_payment_type__credit_card__boleto__voucher__debit_card  [[33mWARN 1[0m in 0.84s]
+[0m11:26:28  18 of 43 START test not_null_stg_olist__orders_customer_id ..................... [RUN]
+[0m11:26:28  13 of 43 PASS dbt_utils_unique_combination_of_columns_stg_olist__order_payments_order_id__payment_sequential  [[32mPASS[0m in 0.63s]
+[0m11:26:28  19 of 43 START test not_null_stg_olist__orders_order_id ........................ [RUN]
+[0m11:26:29  17 of 43 PASS accepted_values_stg_olist__orders_status__delivered__shipped__canceled__unavailable__invoiced__processing__created__approved  [[32mPASS[0m in 0.38s]
+[0m11:26:29  20 of 43 START test relationships_stg_olist__order_items_order_id__order_id__ref_stg_olist__orders_  [RUN]
+[0m11:26:29  18 of 43 PASS not_null_stg_olist__orders_customer_id ........................... [[32mPASS[0m in 0.33s]
+[0m11:26:29  21 of 43 START test relationships_stg_olist__order_payments_order_id__order_id__ref_stg_olist__orders_  [RUN]
+[0m11:26:29  16 of 43 PASS unique_dim_date_date_day ......................................... [[32mPASS[0m in 0.76s]
+[0m11:26:29  22 of 43 START test relationships_stg_olist__orders_customer_id__customer_id__ref_stg_olist__customers_  [RUN]
+[0m11:26:29  19 of 43 PASS not_null_stg_olist__orders_order_id .............................. [[32mPASS[0m in 0.59s]
+[0m11:26:29  23 of 43 START test unique_stg_olist__orders_order_id .......................... [RUN]
+[0m11:26:29  23 of 43 PASS unique_stg_olist__orders_order_id ................................ [[32mPASS[0m in 0.54s]
+[0m11:26:29  20 of 43 PASS relationships_stg_olist__order_items_order_id__order_id__ref_stg_olist__orders_  [[32mPASS[0m in 0.93s]
+[0m11:26:29  22 of 43 PASS relationships_stg_olist__orders_customer_id__customer_id__ref_stg_olist__customers_  [[32mPASS[0m in 0.58s]
+[0m11:26:29  21 of 43 PASS relationships_stg_olist__order_payments_order_id__order_id__ref_stg_olist__orders_  [[32mPASS[0m in 0.60s]
+[0m11:26:29  24 of 43 START sql table model MARTS.dim_customers ............................. [RUN]
+[0m11:26:29  25 of 43 START sql table model MARTS.fct_order_items ........................... [RUN]
+[0m11:26:29  26 of 43 START sql table model MARTS.fct_order_payments ........................ [RUN]
+[0m11:26:30  25 of 43 ERROR creating sql table model MARTS.fct_order_items .................. [[31mERROR[0m in 0.38s]
+[0m11:26:30  27 of 43 SKIP test dbt_utils_accepted_range_fct_order_items_price__0 ........... [[33mSKIP[0m]
+[0m11:26:30  28 of 43 SKIP test dbt_utils_unique_combination_of_columns_fct_order_items_order_id__order_item_id  [[33mSKIP[0m]
+[0m11:26:30  29 of 43 SKIP test not_null_fct_order_items_customer_unique_id ................. [[33mSKIP[0m]
+[0m11:26:30  30 of 43 SKIP test not_null_fct_order_items_purchase_date ...................... [[33mSKIP[0m]
+[0m11:26:30  31 of 43 SKIP test relationships_fct_order_items_purchase_date__date_day__ref_dim_date_  [[33mSKIP[0m]
+[0m11:26:31  26 of 43 OK created sql table model MARTS.fct_order_payments ................... [[32mSUCCESS 103886[0m in 1.73s]
+[0m11:26:31  32 of 43 START test dbt_utils_accepted_range_fct_order_payments_payment_value__0  [RUN]
+[0m11:26:31  33 of 43 START test dbt_utils_unique_combination_of_columns_fct_order_payments_order_id__payment_sequential  [RUN]
+[0m11:26:31  34 of 43 START test not_null_fct_order_payments_customer_unique_id ............. [RUN]
+[0m11:26:31  24 of 43 OK created sql table model MARTS.dim_customers ........................ [[32mSUCCESS 96096[0m in 1.76s]
+[0m11:26:31  35 of 43 START test not_null_fct_order_payments_purchase_date .................. [RUN]
+[0m11:26:32  34 of 43 PASS not_null_fct_order_payments_customer_unique_id ................... [[32mPASS[0m in 0.36s]
+[0m11:26:32  36 of 43 START test relationships_fct_order_payments_purchase_date__date_day__ref_dim_date_  [RUN]
+[0m11:26:32  35 of 43 PASS not_null_fct_order_payments_purchase_date ........................ [[32mPASS[0m in 0.36s]
+[0m11:26:32  32 of 43 PASS dbt_utils_accepted_range_fct_order_payments_payment_value__0 ..... [[32mPASS[0m in 0.39s]
+[0m11:26:32  37 of 43 START test not_null_dim_customers_customer_unique_id .................. [RUN]
+[0m11:26:32  38 of 43 SKIP test relationships_fct_order_items_customer_unique_id__customer_unique_id__ref_dim_customers_  [[33mSKIP[0m]
+[0m11:26:32  39 of 43 START test relationships_fct_order_payments_customer_unique_id__customer_unique_id__ref_dim_customers_  [RUN]
+[0m11:26:32  33 of 43 PASS dbt_utils_unique_combination_of_columns_fct_order_payments_order_id__payment_sequential  [[32mPASS[0m in 0.43s]
+[0m11:26:32  40 of 43 START test unique_dim_customers_customer_unique_id .................... [RUN]
+[0m11:26:32  37 of 43 PASS not_null_dim_customers_customer_unique_id ........................ [[32mPASS[0m in 0.36s]
+[0m11:26:32  41 of 43 SKIP relation STAGING.int_order_reconciliation ........................ [[33mSKIP[0m]
+[0m11:26:32  42 of 43 SKIP test assert_order_reconciliation_rate ............................ [[33mSKIP[0m]
+[0m11:26:32  43 of 43 SKIP test assert_order_reconciliation_rows ............................ [[33mSKIP[0m]
+[0m11:26:32  40 of 43 PASS unique_dim_customers_customer_unique_id .......................... [[32mPASS[0m in 0.35s]
+[0m11:26:32  36 of 43 PASS relationships_fct_order_payments_purchase_date__date_day__ref_dim_date_  [[32mPASS[0m in 0.61s]
+[0m11:26:32  39 of 43 PASS relationships_fct_order_payments_customer_unique_id__customer_unique_id__ref_dim_customers_  [[32mPASS[0m in 0.60s]
+[0m11:26:34  
+[0m11:26:34  Finished running 4 table models, 34 data tests, 5 view models in 0 hours 0 minutes and 12.59 seconds (12.59s).
+[0m11:26:34  
+[0m11:26:34  [31mCompleted with 1 error, 0 partial successes, and 1 warning:[0m
+[0m11:26:34  
+[0m11:26:34  [[31mERROR[0m]: in model fct_order_items (models/marts/fct_order_items.sql)
+[0m11:26:34    Database Error in model fct_order_items (models/marts/fct_order_items.sql)
+  000904 (42000): SQL compilation error: error line 50 at position 4
+  invalid identifier 'OI.FRIGHT_VALUE'
+  compiled code at target/run/olist_elt/models/marts/fct_order_items.sql
+[0m11:26:34  
+[0m11:26:34    compiled code at target/compiled/olist_elt/models/marts/fct_order_items.sql
+[0m11:26:34  
+[0m11:26:34  [[33mWARNING[0m]: in test accepted_values_stg_olist__order_payments_payment_type__credit_card__boleto__voucher__debit_card (models/staging/_staging.yml)
+[0m11:26:34  [[33mWARNING[0m]: Got 1 result, configured to warn if != 0
+[0m11:26:34  
+[0m11:26:34    compiled code at target/compiled/olist_elt/models/staging/_staging.yml/accepted_values_stg_olist__ord_7c2835db3b16bf6f55225f800a6331ca.sql
+[0m11:26:34  
+[0m11:26:34  Done. PASS=32 WARN=1 ERROR=1 SKIP=9 NO-OP=0 REUSED=0 TOTAL=43
