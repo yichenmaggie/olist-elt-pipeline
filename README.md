@@ -99,7 +99,9 @@ Airflow runs, including two deliberately broken runs used to capture failure log
 | `00_healthy` | none (two known warnings) | — |
 | `a_invalid_column` | column name typo, rejected by Snowflake | code (run time) |
 | `b_missing_ref` | `ref()` to a model that doesn't exist | code (parse time) |
+| `c_reconciliation_threshold` | mismatch rate above the threshold | data quality |
 | `d_bad_password` | wrong password | connection |
+| `f_duplicate_primary_key` | dedup step removed, `unique` test fails | code (logic) |
 | `g_insufficient_privileges` | role without create privileges | permissions |
 
 ## Repository structure
@@ -166,7 +168,7 @@ Open the UI at the URL the CLI prints, then unpause and trigger `olist_dbt_build
 
 - CI with GitHub Actions: `dbt parse` and DAG tests, without a Snowflake connection
 - DAG tests to replace the Astro template test
-- More failure cases (data-quality threshold, duplicate keys, missing packages, DAG import errors) with labelled root causes
+- More failure cases (missing packages, package download failure, DAG import errors) and a labelled root cause for each case
 - An `is_fulfilled` flag and column descriptions to define revenue metrics
 - SCD Type 2 snapshot for customer addresses
 - An AI extension: LLM classification of customer reviews and a diagnosis agent over the failure logs
