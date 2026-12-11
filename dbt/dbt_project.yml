@@ -4,6 +4,9 @@ profile: olist_elt
 
 
 model-paths: ["models"]
+# The container sets DBT_PACKAGES_DIR to keep packages out of the mounted repo;
+# locally it is unset and falls back to the default folder.
+packages-install-path: "{{ env_var('DBT_PACKAGES_DIR', 'dbt_packages') }}"
 
 
 models:
