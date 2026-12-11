@@ -11,6 +11,10 @@ models:
    staging:
      # Staging models are cheap 1:1 views over RAW.
      +materialized: view
+   intermediate:
+     # Reusable logic between staging and marts; not for end users.
+     +materialized: view
+     +schema: staging
    marts:
      # Marts are physical tables for BI queries, landing in MARTS schema.
      +materialized: table
